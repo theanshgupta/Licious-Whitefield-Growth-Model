@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitefield micro-market growth model</title>
+<meta name="claude:search" content="A decision model for growing a meat and seafood D2C brand's revenue in one city micro-market (Whitefield, Bengaluru) towards a ₹100 crore run rate. Users switch growth levers on and off (repeat rate, churn, faster delivery coverage, acquisition, spend per customer), see a bridge to target, return per rupee for each lever, pocket-by-pocket actions and questions for a business review. Runs on simulated data with an upload for real data.">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecedf5);--mute:light-dark(#5c6170,#a3a8ba);--line:light-dark(#e3e5eb,#262a3d);--zone:light-dark(#f3f4f8,#161a2b);--acc:light-dark(#1d2bd8,#7d87ff);--hero:#1d2bd8;--bad:light-dark(#c4302b,#ff7b72);--ok:light-dark(#0a7a3d,#5fd38e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding:36px 0 30px}
+.tag{display:inline-block;background:#fff;color:#1d2bd8;font-weight:600;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:14px}
+.lede{max-width:72ch;font-size:17px;color:#eef0ff;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:2px;margin-top:24px;background:rgba(255,255,255,.25)}
+.kpi{background:var(--hero);padding:12px 14px 4px 0}
+.kpi b{display:block;font:600 clamp(28px,4vw,40px)/1.1 Spectral,serif}
+.kpi span{font-size:14px;color:#e6e9ff}
+</style>
+<header class="hero"><div class="wrap">
+  <span class="tag">Independent study · simulated data · ready for real data</span>
+  <h1 id="headline">Working out what it takes for Whitefield to reach ₹100 Cr…</h1>
+  <p class="lede">A micro-market growth model for a meat and seafood D2C brand, built around Licious's reported Whitefield push. Turn levers on and off to see which ones close the gap to a ₹100 Cr run rate, what each costs, and which pockets to act in first.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<main class="wrap">
+
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px}.two p{margin:.3em 0 .9em;max-width:68ch}</style>
+<style>.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0 8px}.fl{background:var(--bg);padding:16px}.fl b{display:block;color:var(--acc);font-size:14px;margin-bottom:4px}.fl p{margin:0;font-size:15px}
+#insights{display:grid;gap:12px;padding:0;margin:14px 0 0;list-style:none;counter-reset:i}#insights li{counter-increment:i;border-left:4px solid var(--acc);background:var(--zone);border-radius:0 10px 10px 0;padding:14px 16px 14px 52px;position:relative;max-width:980px}#insights li::before{content:counter(i);position:absolute;left:16px;top:12px;font:600 24px Spectral,serif;color:var(--acc)}#insights b{display:block;font-size:17px;margin-bottom:3px}</style>
+<section id="problem">
+  <h2>The business problem for Licious</h2>
+  <div class="two">
+    <div>
+      <p><b>What has been reported.</b> Licious is growing by going deep into high-demand localities rather than new cities. Whitefield is the showcase: about ₹750 Cr of meat eaten a year, a run rate that more than doubled from ₹30 Cr, and a ₹100 Cr target. About 85% of revenue comes from repeat customers, average spend is about ₹1,800 a month, and 30-minute delivery covers only about half of Whitefield. The company targets ₹1,800 Cr revenue in FY27 while still making a loss (₹279 Cr net loss in FY26).</p>
+    </div>
+    <div>
+      <p><b>The problem in one line.</b> Licious has to grow each micro-market fast without growing losses, so every rupee must go to the lever that adds the most revenue per rupee, in the pocket where it works best.</p>
+      <p><b>Why it is hard today.</b> Growth, CRM, supply and expansion teams each own one lever and argue from their own numbers. Nobody sees all the levers on one page, priced against each other, pocket by pocket.</p>
+      <p class="note">Reported figures: Business Standard (Mar 2026), citing unnamed sources (the company declined to comment); Inc42 and Entrackr on FY26 results. Pocket-level numbers are simulated to add up to those totals.</p>
+    </div>
+  </div>
+  <h3 style="font-size:18px;margin:22px 0 0">How this model solves it</h3>
+  <div class="flow">
+    <div class="fl"><b>1 · Size the gap</b><p>Projects each Whitefield pocket 12 months ahead on today's path, so the team sees how far "business as usual" falls short of ₹100 Cr.</p></div>
+    <div class="fl"><b>2 · Price every lever</b><p>Puts repeat rate, churn, 30-minute coverage, acquisition and spend per customer on one scale: run rate added, cost, and contribution per ₹1.</p></div>
+    <div class="fl"><b>3 · Point to the pocket</b><p>Ranks pockets by headroom and gives each one action, so budget goes where the gap actually is.</p></div>
+    <div class="fl"><b>4 · Sharpen the review</b><p>Turns the numbers into the questions a category head should ask before approving spend, and plugs straight into real CRM data.</p></div>
+  </div>
+  <h3 style="font-size:18px;margin:26px 0 0">Key insights for Licious</h3>
+  <p class="note">Calculated live from the model on the simulated data. They update when you change levers, assumptions or data.</p>
+  <ol id="insights"></ol>
+</section>
+
+<style>
+.levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.lv{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.lv.on{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.lv h3{margin:0;font-size:16px;display:flex;gap:10px;align-items:center}
+.lv h3 input{width:22px;height:22px;accent-color:var(--acc)}
+.lv p{margin:0;font-size:14px;color:var(--mute)}
+.lv label{font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lv input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.lv .out{font-weight:600;font-size:14px}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px}.chk label{font-size:14px;justify-content:flex-start;min-height:32px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+</style>
+<section id="levers">
+  <h2>Pick the levers</h2>
+  <p class="note">Each card is one decision. Tick it on, set how hard to push, and every number on the page updates.</p>
+  <div class="levers" id="leverBox"></div>
+</section>
+
+<style>
+.rows{display:grid;gap:9px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.track{background:var(--zone);border-radius:4px;height:24px;position:relative}
+.seg{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.seg.neg{background:var(--bad)}.seg.tot{background:var(--ink);opacity:.85}
+.tline{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+</style>
+<section id="bridge">
+  <h2 id="bridgeH">Bridge to ₹100 Cr</h2>
+  <p class="note">Annual run rate in ₹ Cr, 12 months from now. The red line is the ₹100 Cr target. Lever bars show what each adds on its own; where levers overlap, the overlap is shared out in proportion.</p>
+  <div class="rows" id="bridgeRows"></div>
+</section>
+
+<style>.verdict{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--zone);white-space:nowrap}.verdict.g{color:var(--ok)}.verdict.r{color:var(--bad)}</style>
+<section id="roi">
+  <h2 id="roiH">Which lever pays back best</h2>
+  <p class="note">Each lever tested on its own at the setting above. Return = contribution added a year (run rate added × contribution margin) ÷ 12-month cost.</p>
+  <div><table class="stack" id="roiT"></table></div>
+</section>
+
+<section id="pockets">
+  <h2 id="pocketH">Where to act first</h2>
+  <p class="note">Share = active customers ÷ households. Headroom = run rate at a 15% fair share minus today's. Ranked by headroom.</p>
+  <div><table class="stack" id="pocketT"></table></div>
+</section>
+
+<style>#qs{display:grid;gap:12px;padding:0;margin:12px 0 0;list-style:none;counter-reset:q}#qs li{counter-increment:q;background:var(--zone);border-radius:10px;padding:14px 16px 14px 52px;position:relative;max-width:900px}#qs li::before{content:counter(q);position:absolute;left:16px;top:12px;font:600 22px Spectral,serif;color:var(--acc)}#qs b{display:block;margin-bottom:2px}</style>
+<section id="questions">
+  <h2>Questions to take into the review</h2>
+  <p class="note">Generated from what the model shows right now. Change the levers or data and they change too.</p>
+  <ol id="qs"></ol>
+</section>
+
+<style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}.st{background:var(--bg);padding:14px}.st b{display:block;color:var(--acc);font-size:14px}.st span{font-size:14px}</style>
+<section id="crm">
+  <h2>The CRM journey behind the repeat levers</h2>
+  <p class="note">How the "second order" and "churn" levers would be run in practice. Each step has one job and one metric.</p>
+  <div class="steps">
+    <div class="st"><b>Day 0 · first order</b><span>Delivery-time promise met; a cooking card for the item bought. Metric: on-time %, first-order rating.</span></div>
+    <div class="st"><b>Day 2 · how was it</b><span>One-tap rating on WhatsApp. A bad rating routes to a callback, not a coupon. Metric: issue resolution within 24 h.</span></div>
+    <div class="st"><b>Day 5–7 · second order</b><span>Recipe nudge built on the first basket (curry cut → marinade, kebab). Small, time-bound offer only for no-repeat users. Metric: second-order rate by day 14.</span></div>
+    <div class="st"><b>Day 14–21 · habit</b><span>Weekend-cooking slot reminder; suggest a delivery day. Metric: share placing a third order.</span></div>
+    <div class="st"><b>Day 35+ · win-back</b><span>Users past their usual gap get a "we've restocked your usual" message, then a stronger offer at day 50. Metric: reactivation %, cost per reactivated user.</span></div>
+  </div>
+</section>
+
+<style>.f{background:var(--zone);padding:14px 16px;border-radius:8px;font-size:14px}.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px 18px;margin-top:10px}.ins label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}.ins input{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}</style>
+<section id="method">
+  <h2>How the model works</h2>
+  <div class="two">
+    <div>
+      <p><b>Each pocket, each month:</b> active customers = last month × (1 − churn) + new customers × second-order rate. Revenue = active × spend per month + new × first-order value. Run rate = month-12 revenue × 12.</p>
+      <p><b>Faster delivery in an uncovered pocket</b> lifts new customers by 35% and moves its second-order rate and churn to the average of covered pockets.</p>
+      <p><b>Limits.</b> Pocket numbers are simulated to match reported totals (about ₹64 Cr run rate, ~50% 30-minute coverage, ~₹1,800 spend). Real CRM cohorts, delivery-zone maps and CAC by channel would replace them. The model ignores seasonality and competitor response.</p>
+    </div>
+    <div class="f">
+      <p style="margin:0"><b>Cost and value assumptions</b> (edit to match the business)</p>
+      <div class="ins">
+        <label>Target run rate (₹ Cr)<input id="cTarget" type="number" value="100" step="5"></label>
+        <label>Contribution margin %<input id="cMargin" type="number" value="25" step="1"></label>
+        <label>First-order value ₹<input id="cFov" type="number" value="650" step="50"></label>
+        <label>CRM journey cost ₹ per new customer<input id="cCrm" type="number" value="60" step="10"></label>
+        <label>Win-back cost ₹ per active customer / month<input id="cWin" type="number" value="12" step="1"></label>
+        <label>Delivery hub cost ₹ lakh / pocket / month<input id="cHub" type="number" value="8" step="1"></label>
+        <label>Acquisition cost ₹ per extra new customer<input id="cCac" type="number" value="450" step="25"></label>
+        <label>Cross-sell promo cost, % of added revenue<input id="cXs" type="number" value="6" step="1"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>.up{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.btn.o{background:transparent;color:var(--acc)}textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}</style>
+<section id="own-data">
+  <h2>Run it on real data</h2>
+  <p style="max-width:70ch">One row per pocket. A CRM team can fill this from its customer base in an hour: active customers, new customers a month, share who order a second time, monthly churn, spend, and whether the pocket gets 30-minute delivery. Everything runs in the browser.</p>
+  <div class="up">
+    <label class="btn" for="file">Upload CSV</label><input id="file" type="file" accept=".csv,text/csv" hidden>
+    <a class="btn o" href="data/template_pockets.csv">Blank template</a>
+    <a class="btn o" href="data/whitefield_pockets_simulated.csv">Demo data CSV</a>
+    <button class="btn o" id="reset" type="button">Back to demo data</button>
+  </div>
+  <p class="note" id="status">Loading demo data…</p>
+  <details><summary>Paste CSV instead</summary>
+    <p class="note">Columns: pocket, households, in_30min_zone, active_customers, new_customers_per_month, second_order_rate, monthly_churn, spend_per_month</p>
+    <textarea id="paste" aria-label="Paste CSV data"></textarea>
+    <button class="btn" id="usePaste" type="button" style="margin-top:8px">Use pasted data</button>
+  </details>
+</section>
+
+<section>
+  <p class="note">Independent study by Ansh Gupta for portfolio purposes. Not done for, or endorsed by, Licious. Reported figures: Business Standard (Mar 2026) on Licious's micro-market strategy; Inc42 and Entrackr on FY26 results. All pocket-level data is simulated.</p>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cr=n=>'₹'+(n/1e7).toFixed(1)+' Cr';
+const pc=n=>(n*100).toFixed(0)+'%';
+let P=[],demo=[];
+const LEVERS=[
+  {id:'r2',name:'Lift second-order rate',desc:'Onboarding journey for first-time buyers (days 0–21).',unit:'pts',min:1,max:15,val:6,on:true},
+  {id:'churn',name:'Cut monthly churn',desc:'Habit reminders and win-back for lapsing customers.',unit:'pts',min:0.5,max:4,step:0.5,val:1.5,on:true},
+  {id:'cover',name:'Extend 30-minute delivery',desc:'Open a delivery hub in pockets outside the 30-minute zone.',unit:'',on:false},
+  {id:'acq',name:'Acquire more new customers',desc:'Performance marketing, society activations, store sampling.',unit:'%',min:5,max:60,step:5,val:20,on:false},
+  {id:'spend',name:'Raise spend per customer',desc:'Cross-sell ready-to-cook and marinades into raw-meat baskets.',unit:'%',min:2,max:20,val:6,on:false},
+];
+const st={};LEVERS.forEach(l=>st[l.id]={on:l.on,val:l.val});st.cover.set=new Set();
+
+function clean(rows){return rows.filter(r=>r.pocket).map(r=>({pocket:String(r.pocket),hh:+r.households||0,zone:/^y/i.test(String(r.in_30min_zone).trim()),active:+r.active_customers||0,newpm:+r.new_customers_per_month||0,r2:+r.second_order_rate||0,churn:+r.monthly_churn||0,spend:+r.spend_per_month||0}))}
+const num=id=>+$(id).value||0;
+
+function zoneAvg(){const z=P.filter(p=>p.zone);if(!z.length)return{r2:.42,churn:.067};return{r2:z.reduce((s,p)=>s+p.r2,0)/z.length,churn:z.reduce((s,p)=>s+p.churn,0)/z.length}}
+
+// cfg: which levers on, with values
+function run(cfg){
+  const za=zoneAvg(),fov=num('cFov');let rev=0,cost=0,addRev=0;const per=[];
+  for(const p of P){
+    const cov=cfg.cover&&!p.zone&&cfg.cover.has(p.pocket);
+    let r2=cov?Math.max(p.r2,za.r2):p.r2,ch=cov?Math.min(p.churn,za.churn):p.churn,N=p.newpm*(cov?1.35:1),sp=p.spend;
+    if(cfg.r2)r2=Math.min(.95,r2+cfg.r2/100);
+    if(cfg.churn)ch=Math.max(.005,ch-cfg.churn/100);
+    const baseN=N;if(cfg.acq)N*=1+cfg.acq/100;
+    if(cfg.spend)sp*=1+cfg.spend/100;
+    let A=p.active,actSum=0;
+    for(let m=0;m<12;m++){A=A*(1-ch)+N*r2;actSum+=A}
+    const r=(A*sp+N*fov)*12;rev+=r;per.push({p,r,A});
+    if(cfg.r2)cost+=N*12*num('cCrm');
+    if(cfg.churn)cost+=actSum*num('cWin');
+    if(cov)cost+=num('cHub')*1e5*12;
+    if(cfg.acq)cost+=(N-baseN)*12*num('cCac');
+    if(cfg.spend)addRev+=A*(sp-p.spend)*12;
+  }
+  if(cfg.spend)cost+=addRev*num('cXs')/100;
+  return{rev,cost,per};
+}
+const today=()=>P.reduce((s,p)=>s+(p.active*p.spend+p.newpm*num('cFov'))*12,0);
+function cfgOf(only){const c={};for(const l of LEVERS){if(only&&l.id!==only)continue;if(!st[l.id].on)continue;c[l.id]=l.id==='cover'?st.cover.set:st[l.id].val}if(c.cover&&!c.cover.size)delete c.cover;return c}
+
+function leverUI(){
+  $('leverBox').innerHTML=LEVERS.map(l=>{
+    const s=st[l.id];
+    const ctl=l.id==='cover'?`<div class="chk">${P.filter(p=>!p.zone).map(p=>`<label><input type="checkbox" data-pk="${esc(p.pocket)}" ${s.set.has(p.pocket)?'checked':''}> ${esc(p.pocket)}</label>`).join('')||'<span class="note">Every pocket already has 30-minute delivery.</span>'}</div>`
+      :`<label for="v_${l.id}">How hard <span class="out" id="o_${l.id}">+${s.val}${l.unit==='%'?'%':' pts'}</span></label><input type="range" id="v_${l.id}" min="${l.min}" max="${l.max}" step="${l.step||1}" value="${s.val}">`;
+    return`<div class="lv ${s.on?'on':''}" id="c_${l.id}"><h3><input type="checkbox" id="t_${l.id}" ${s.on?'checked':''} aria-label="${esc(l.name)}"><label for="t_${l.id}">${esc(l.name)}</label></h3><p>${esc(l.desc)}</p>${ctl}</div>`}).join('');
+  LEVERS.forEach(l=>{
+    $('t_'+l.id).addEventListener('change',e=>{st[l.id].on=e.target.checked;$('c_'+l.id).classList.toggle('on',e.target.checked);render()});
+    const r=$('v_'+l.id);if(r)r.addEventListener('input',e=>{st[l.id].val=+e.target.value;$('o_'+l.id).textContent='+'+e.target.value+(l.unit==='%'?'%':' pts');render()});
+  });
+  document.querySelectorAll('[data-pk]').forEach(b=>b.addEventListener('change',e=>{const k=e.target.dataset.pk;e.target.checked?st.cover.set.add(k):st.cover.set.delete(k);if(e.target.checked&&!st.cover.on){st.cover.on=true;$('t_cover').checked=true;$('c_cover').classList.add('on')}render()}));
+}
+
+function render(){
+  if(!P.length)return;
+  const T=num('cTarget')*1e7,M=num('cMargin')/100,now=today();
+  const base=run({}),all=run(cfgOf()),gapLeft=T-all.rev;
+  // per-lever alone
+  const solo=LEVERS.filter(l=>st[l.id].on&&(l.id!=='cover'||st.cover.set.size)).map(l=>{const r=run(cfgOf(l.id));return{l,add:r.rev-base.rev,cost:r.cost}});
+  const sumAdd=solo.reduce((s,x)=>s+x.add,0)||1,scale=(all.rev-base.rev)/sumAdd;
+  const best=[...solo].sort((a,b)=>b.add*M/(b.cost||1)-a.add*M/(a.cost||1))[0];
+
+  $('headline').textContent=all.rev>=T
+    ?`With these levers Whitefield reaches ${cr(all.rev)} in 12 months, ${cr(all.rev-T)} past the ${cr(T)} target`
+    :`Whitefield reaches ${cr(all.rev)} in 12 months with these levers, still ${cr(gapLeft)} short of ${cr(T)}`;
+  $('kpis').innerHTML=[[cr(now),'run rate today'],[cr(base.rev),'in 12 months, no new levers'],[cr(all.rev),'in 12 months, levers on'],[cr(all.cost),'12-month cost of levers on']].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+  // bridge
+  const mx=Math.max(T,all.rev,now,base.rev)*1.05,w=v=>Math.abs(v)/mx*100,tl=`<div class="tline" style="left:${T/mx*100}%"></div>`;
+  let cum=base.rev;const lines=[
+    ['Today',`<div class="seg tot" style="left:0;width:${w(now)}%"></div>`,cr(now)],
+    ['Drift, no new levers',base.rev>=now?`<div class="seg" style="left:${w(now)}%;width:${w(base.rev-now)}%;opacity:.45"></div>`:`<div class="seg neg" style="left:${w(base.rev)}%;width:${w(now-base.rev)}%"></div>`,(base.rev>=now?'+':'−')+cr(Math.abs(base.rev-now)).slice(1)],
+  ];
+  for(const x of solo){const a=x.add*scale;lines.push(['+ '+x.l.name,`<div class="seg" style="left:${w(cum)}%;width:${w(a)}%"></div>`,'+'+cr(a).slice(1)]);cum+=a}
+  lines.push(['In 12 months',`<div class="seg tot" style="left:0;width:${w(all.rev)}%"></div>`,cr(all.rev)]);
+  $('bridgeRows').innerHTML=lines.map(([n,b,v])=>`<div class="row"><span>${esc(n)}</span><div class="track">${b}${tl}</div><span class="v">${esc(v)}</span></div>`).join('');
+  $('bridgeH').textContent=all.rev>=T?`The levers on close the gap to ${cr(T)}`:`${cr(gapLeft)} still missing after the levers on`;
+
+  // roi table: every lever alone, including ones switched off (at current setting)
+  const allLev=LEVERS.map(l=>{const c={};if(l.id==='cover'){const s=st.cover.set.size?st.cover.set:new Set(P.filter(p=>!p.zone).map(p=>p.pocket));if(!s.size)return null;c.cover=s}else c[l.id]=st[l.id].val;const r=run(c);return{l,add:r.rev-base.rev,cost:r.cost,on:st[l.id].on}}).filter(Boolean)
+    .map(x=>({...x,ret:x.cost?x.add*M/x.cost:0})).sort((a,b)=>b.ret-a.ret);
+  $('roiH').textContent=allLev.length?`${allLev[0].l.name} returns the most: ₹${allLev[0].ret.toFixed(1)} of contribution per ₹1 spent`:'Which lever pays back best';
+  $('roiT').innerHTML='<thead><tr><th>Lever</th><th class="n">Run rate added</th><th class="n">12-month cost</th><th class="n">Contribution per ₹1</th><th>Verdict</th></tr></thead><tbody>'+
+    allLev.map(x=>{const v=x.ret>=1.5?['Scale it','g']:x.ret>=1?['Worth it, watch cost','']:['Costs more than it earns in year 1','r'];
+      return`<tr><td>${esc(x.l.name)}${x.l.id==='cover'&&!st.cover.set.size?' <span class="note">(all uncovered pockets)</span>':''}${x.on?'':' <span class="note">(off)</span>'}</td><td class="n">${cr(x.add)}</td><td class="n">${cr(x.cost)}</td><td class="n">₹${x.ret.toFixed(2)}</td><td><span class="verdict ${v[1]}">${esc(v[0])}</span></td></tr>`}).join('')+'</tbody>';
+
+  // pockets
+  const za=zoneAvg(),fov=num('cFov');
+  const pk=P.map(p=>{const r=(p.active*p.spend+p.newpm*fov)*12,share=p.hh?p.active/p.hh:0,head=Math.max(0,p.hh*.15*p.spend*12-r);
+    let act;if(!p.zone&&share<.08)act='Extend 30-min delivery';else if(p.r2<za.r2-.04)act='Fix first-to-second order';else if(p.churn>za.churn+.012)act='Win back lapsing customers';else if(share<.1)act='Acquire: activations and sampling';else act='Defend and cross-sell';
+    return{p,r,share,head,act}}).sort((a,b)=>b.head-a.head);
+  $('pocketH').textContent=pk.length?`${pk[0].p.pocket} has the most headroom: ${cr(pk[0].head)} a year`:'Where to act first';
+  $('pocketT').innerHTML='<thead><tr><th>Pocket</th><th>30-min</th><th class="n">Share</th><th class="n">2nd order</th><th class="n">Churn / mo</th><th class="n">Run rate</th><th class="n">Headroom</th><th>Action</th></tr></thead><tbody>'+
+    pk.map(x=>`<tr><td>${esc(x.p.pocket)}</td><td>${x.p.zone?'Yes':'No'}</td><td class="n">${pc(x.share)}</td><td class="n">${pc(x.p.r2)}</td><td class="n">${(x.p.churn*100).toFixed(1)}%</td><td class="n">${cr(x.r)}</td><td class="n">${cr(x.head)}</td><td><b>${esc(x.act)}</b></td></tr>`).join('')+'</tbody>';
+
+  // key insights
+  {
+    const runL=c=>run(c).rev-base.rev,costL=c=>run(c).cost;
+    const rep={r2:st.r2.val,churn:st.churn.val},repAdd=runL(rep),repCost=costL(rep);
+    const outSet=new Set(P.filter(p=>!p.zone).map(p=>p.pocket)),covAdd=outSet.size?runL({cover:outSet}):0,covCost=outSet.size?costL({cover:outSet}):0;
+    const allOn={r2:st.r2.val,churn:st.churn.val,acq:st.acq.val,spend:st.spend.val};if(outSet.size)allOn.cover=outSet;const maxRev=run(allOn).rev;
+    const totHead=pk.reduce((s,x)=>s+x.head,0),outHead=pk.filter(x=>!x.p.zone).reduce((s,x)=>s+x.head,0);
+    const weak=[...P].filter(p=>p.zone).sort((a,b)=>a.r2-b.r2)[0];
+    const I=[];
+    I.push([`Keeping customers is the cheapest growth`,`Better onboarding and fewer lapses together add ${cr(repAdd)} of run rate for ${cr(repCost)} a year. Licious already earns about 85% of revenue from repeat customers, so small gains in repeat move the most money.`]);
+    if(outSet.size)I.push([`${pc(outHead/(totHead||1))} of the headroom sits outside the 30-minute zone`,`The uncovered pockets have the most households and the lowest share. The gap is mostly a delivery-coverage problem, not a brand-awareness problem.`]);
+    if(outSet.size)I.push([`New delivery hubs do not pay back in year one on their own`,`Covering every uncovered pocket adds ${cr(covAdd)} but costs ${cr(covCost)} a year (₹${(covAdd*M/(covCost||1)).toFixed(2)} contribution per ₹1). Open them one pocket at a time, largest first, and launch each with the CRM journey so new customers stick.`]);
+    if(weak)I.push([`Fix the experience in ${weak.pocket} before spending to acquire there`,`It already has fast delivery, but only ${pc(weak.r2)} of first-time buyers order again (covered average ${pc(za.r2)}). Acquisition money there leaks out unless the first order improves.`]);
+    I.push(maxRev>=T?[`₹${(T/1e7).toFixed(0)} Cr is reachable in 12 months, but only with all five levers`,`With every lever on, the run rate reaches ${cr(maxRev)}. The plan depends on doing repeat, acquisition and coverage together, so sequencing and budget matter more than any single campaign.`]:[`Even all five levers reach ${cr(maxRev)}, not ${cr(T)}`,`Closing the rest needs something outside these levers, such as restaurant and caterer (B2B) supply, more offline stores or new categories, or a longer timeline for the target.`]);
+    $('insights').innerHTML=I.map(([h,t])=>`<li><b>${esc(h)}</b>${esc(t)}</li>`).join('');
+  }
+  // questions
+  const q=[];
+  const out=pk.filter(x=>!x.p.zone)[0];
+  if(out){const hub=num('cHub')*1e5*12,one=run({cover:new Set([out.p.pocket])}).rev-base.rev;q.push([`Is ${out.p.pocket} a delivery problem or a demand problem?`,`It has ${(out.p.hh/1000).toFixed(0)}k households but only ${pc(out.share)} share and no 30-minute delivery. A hub there adds about ${cr(one)} of run rate for ${cr(hub)} a year. Do we have order-level data showing shoppers drop off at the delivery-time screen?`])}
+  const lowR=[...P].filter(p=>p.zone).sort((a,b)=>a.r2-b.r2)[0];
+  if(lowR)q.push([`Why don't first-time buyers in ${lowR.pocket} come back, even with fast delivery?`,`Second-order rate is ${pc(lowR.r2)} against ${pc(za.r2)} for covered pockets. Is it the first-order experience (cut quality, packaging), price, or what they bought first?`]);
+  if(allLev.length)q.push([`What stops us scaling "${allLev[0].l.name.toLowerCase()}" tomorrow?`,`It returns ₹${allLev[0].ret.toFixed(1)} of contribution per ₹1 in this model. Is the constraint budget, CRM tooling, supply, or the assumption itself? Which test would prove it in 4 weeks?`]);
+  q.push(all.rev>=T?[`Which lever could we drop and still hit ${cr(T)}?`,`The plan clears the target by ${cr(all.rev-T)}. Removing the lever with the lowest return saves cost; check whether the target still holds.`]:[`What closes the last ${cr(gapLeft)}?`,`Even with the levers on, the plan falls short. Options outside this model: restaurant and caterer (B2B) supply, more offline stores, or new categories such as ready-to-eat.`]);
+  const avgSp=P.reduce((s,p)=>s+p.spend*p.active,0)/P.reduce((s,p)=>s+p.active,0);
+  q.push([`What is inside the ₹${Math.round(avgSp).toLocaleString('en-IN')} a month?`,`Split spend by raw chicken, mutton, seafood and ready-to-cook. The cross-sell lever only works if there is a clear next product for the most common first basket.`]);
+  $('qs').innerHTML=q.map(([h,t])=>`<li><b>${esc(h)}</b>${esc(t)}</li>`).join('');
+}
+
+function setData(rows,label){P=clean(rows);st.cover.set=new Set([...st.cover.set].filter(k=>P.some(p=>p.pocket===k&&!p.zone)));leverUI();$('status').textContent=label+' · '+P.length+' pockets loaded';render()}
+['cTarget','cMargin','cFov','cCrm','cWin','cHub','cCac','cXs'].forEach(id=>$(id).addEventListener('input',render));
+const parse=(t,label)=>{const r=Papa.parse(t.trim(),{header:true,skipEmptyLines:true});if(!r.data.length||!('pocket' in r.data[0])){$('status').textContent='That file is missing the template columns (pocket, households, in_30min_zone…).';return}setData(r.data,label)};
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(t=>parse(t,'Your data: '+f.name))});
+$('usePaste').addEventListener('click',()=>parse($('paste').value,'Your pasted data'));
+$('reset').addEventListener('click',()=>setData(demo,'Simulated demo data'));
+fetch('data/whitefield_pockets_simulated.csv').then(r=>r.text()).then(t=>{demo=Papa.parse(t.trim(),{header:true,skipEmptyLines:true}).data;setData(demo,'Simulated demo data')}).catch(()=>{$('status').textContent='Could not load the demo data file.'});
+}
+</script>
+</body>
+</html>
